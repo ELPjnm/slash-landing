@@ -214,6 +214,239 @@ body {
   }
 }
 
+/* The slash chain — one slash walks the visitor down the home page:
+   headline cut → promises ticked → section heading cut → shield pauses,
+   then blocks → closing mark drops → a slash cuts through Join.
+
+   Each step plays when the Reveal around it is not hidden: on load when it
+   starts on screen, else the moment it scrolls in. Reveal never hides an
+   element again, so every step plays once per page view. Every base state
+   below is the finished page, so Reduce Motion and no-JS visits see it as is. */
+
+.slash-cut {
+  position: relative;
+  display: inline-block;
+}
+.slash-cut > :first-child {
+  display: inline-block;
+}
+.slash-cut::after {
+  content: "";
+  position: absolute;
+  top: -6%;
+  bottom: -6%;
+  left: 0;
+  width: 0.13em;
+  border-radius: 2px;
+  opacity: 0;
+  pointer-events: none;
+  transform: skewX(-18deg);
+  background: linear-gradient(180deg, var(--color-foreground), var(--color-accent-strong));
+  box-shadow: 0 0 18px 4px rgba(201, 166, 255, 0.7);
+}
+.slash-a6-ring circle {
+  stroke-dasharray: 100;
+  opacity: 0;
+}
+.slash-cta button[type="submit"] {
+  position: relative;
+  overflow: hidden;
+}
+.slash-cta button[type="submit"]::after {
+  content: "";
+  position: absolute;
+  top: -20%;
+  bottom: -20%;
+  left: 0;
+  width: 12px;
+  transform: translateX(-30px) skewX(-18deg);
+  background: linear-gradient(180deg, var(--color-foreground), var(--color-accent-strong));
+  box-shadow: 0 0 14px 4px rgba(251, 250, 254, 0.6);
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .slash-reveal:not([data-reveal="hidden"]) {
+    /* Headline and section heading: a bright bar at the logo's 18° sweeps
+       across once, uncovering the words behind it. Steps that end where
+       their base state already is use `backwards`, so nothing stays
+       applied afterwards (no clip left on descenders). The bar moves by
+       `left`, not a transform, so it never widens the page on phones. */
+    .slash-cut > :first-child {
+      animation: slash-cut-clip 0.75s cubic-bezier(0.65, 0, 0.35, 1) backwards;
+    }
+    .slash-cut::after {
+      animation: slash-cut-bar 0.75s cubic-bezier(0.65, 0, 0.35, 1) backwards;
+    }
+
+    /* Promises: each mark strikes in, then its line follows. */
+    .slash-tenet > svg {
+      animation: slash-tenet-mark 0.5s cubic-bezier(0.2, 0.9, 0.25, 1.15) calc(650ms + var(--i) * 160ms) both;
+    }
+    .slash-tenet > span {
+      animation: slash-tenet-text 0.45s ease-out calc(770ms + var(--i) * 160ms) both;
+    }
+
+    /* Shield card, one 5.5s timeline: 0.5s pause beat (ring to half, shield
+       pulses, "50% pause" lit), 2.5s block beat (ring closes, shield fills,
+       "100% block" lit), back to the resting card from 5s. */
+    .slash-a6-ring circle {
+      animation: slash-a6-ring 5.5s cubic-bezier(0.3, 0.7, 0.2, 1);
+    }
+    .slash-a6-shield {
+      animation: slash-a6-shield 5.5s;
+    }
+    .slash-shield-fill {
+      animation: slash-a6-fill 5.5s;
+    }
+    .slash-a6-chips > :nth-child(1) {
+      animation: slash-lit 2s 0.5s;
+    }
+    .slash-a6-chips > :nth-child(2) {
+      animation: slash-lit 2.5s 2.5s;
+    }
+
+    /* Closing card: the mark drops in along its slant as the full stop, and
+       the glow behind it swells once. */
+    .slash-close-mark {
+      animation: slash-drop 0.7s cubic-bezier(0.2, 0.9, 0.25, 1.2) 0.15s both;
+    }
+    .slash-close-glow {
+      animation: slash-glow 1.6s ease 0.45s;
+    }
+
+    /* Join: a slash cuts through the button as the closing form arrives. */
+    &.slash-cta button[type="submit"]::after {
+      animation: slash-join-cut 0.55s cubic-bezier(0.65, 0, 0.35, 1) 0.35s backwards;
+    }
+  }
+}
+
+@keyframes slash-cut-clip {
+  from {
+    clip-path: polygon(-0.2em -0.2em, 0.35em -0.2em, -0.2em calc(100% + 0.2em), -0.2em calc(100% + 0.2em));
+  }
+  to {
+    clip-path: polygon(-0.2em -0.2em, calc(100% + 0.4em) -0.2em, calc(100% + 0.05em) calc(100% + 0.2em), -0.2em calc(100% + 0.2em));
+  }
+}
+@keyframes slash-cut-bar {
+  from {
+    left: 0;
+    opacity: 1;
+  }
+  88% {
+    opacity: 1;
+  }
+  to {
+    left: 100%;
+    opacity: 0;
+  }
+}
+@keyframes slash-tenet-mark {
+  from {
+    opacity: 0;
+    transform: translate(6px, -18px);
+  }
+}
+@keyframes slash-tenet-text {
+  from {
+    opacity: 0.1;
+    transform: translateX(-6px);
+  }
+}
+@keyframes slash-a6-ring {
+  0%,
+  9% {
+    opacity: 0;
+    stroke-dashoffset: 100;
+  }
+  14.5% {
+    opacity: 1;
+  }
+  21.8%,
+  45.5% {
+    opacity: 1;
+    stroke-dashoffset: 50;
+  }
+  58.2%,
+  90.9% {
+    opacity: 1;
+    stroke-dashoffset: 0;
+  }
+  96.4%,
+  100% {
+    opacity: 0;
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes slash-a6-shield {
+  0%,
+  9.1%,
+  20%,
+  45.5%,
+  97.3%,
+  100% {
+    transform: none;
+    filter: none;
+  }
+  14.5% {
+    transform: scale(1.08);
+    filter: drop-shadow(0 0 10px rgba(179, 136, 255, 0.7));
+  }
+  51.8%,
+  90.9% {
+    transform: scale(1.04);
+    filter: drop-shadow(0 0 12px rgba(201, 166, 255, 0.6));
+  }
+}
+@keyframes slash-a6-fill {
+  0%,
+  45.5%,
+  100% {
+    opacity: 0;
+  }
+  53.6%,
+  90.9% {
+    opacity: 1;
+  }
+}
+@keyframes slash-lit {
+  15%,
+  85% {
+    color: var(--color-accent-strong);
+    border-color: var(--color-accent);
+    background-color: var(--color-accent-soft);
+    box-shadow: 0 0 12px rgba(179, 136, 255, 0.25);
+  }
+}
+@keyframes slash-drop {
+  from {
+    opacity: 0;
+    transform: translate(15px, -46px);
+  }
+}
+@keyframes slash-glow {
+  40% {
+    transform: scale(1.08);
+    filter: brightness(1.35);
+  }
+}
+@keyframes slash-join-cut {
+  0% {
+    left: 0;
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    left: 100%;
+    opacity: 0;
+  }
+}
+
 ::selection {
   background: rgba(179, 136, 255, 0.32);
   color: #fbfafe;
