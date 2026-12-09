@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { Building2 } from "lucide-react";
 
 import { WaitlistForm } from "@/components/waitlist-form";
@@ -30,6 +31,15 @@ function Section({
   );
 }
 
+/** A bright bar sweeps across once and uncovers the words (globals.css). */
+function Cut({ children }: { children: React.ReactNode }) {
+  return (
+    <span className="slash-cut">
+      <span>{children}</span>
+    </span>
+  );
+}
+
 function SectionHead({
   eyebrow,
   title,
@@ -44,7 +54,9 @@ function SectionHead({
   return (
     <Reveal className={centered ? "mx-auto max-w-2xl text-center" : undefined}>
       <Micro className="text-accent">{eyebrow}</Micro>
-      <h2 className="slash-head mt-3 text-[clamp(28px,4.6vw,44px)]">{title}</h2>
+      <h2 className="slash-head mt-3 text-[clamp(28px,4.6vw,44px)]">
+        <Cut>{title}</Cut>
+      </h2>
       {body && (
         <p
           className={`mt-4 text-[16px] leading-relaxed text-ink-2 sm:text-[17px] ${
@@ -89,7 +101,9 @@ export default function Home() {
           <div>
             <Reveal delay={60}>
               <h1 className="slash-head text-[clamp(38px,7vw,64px)]">
-                <span className="gradient-text">Slash your spending!</span>
+                <Cut>
+                  <span className="gradient-text">Slash your spending!</span>
+                </Cut>
               </h1>
             </Reveal>
 
@@ -109,10 +123,12 @@ export default function Home() {
                 mark rather than a bullet, so the row reads as Slash talking. */}
             <Reveal delay={180}>
               <ul className="mt-7 max-w-md border-y border-rule">
-                {tenets.map((tenet) => (
+                {tenets.map((tenet, i) => (
                   <li
                     key={tenet}
-                    className="flex items-center gap-3.5 border-t border-rule py-3.5 first:border-t-0"
+                    // SAFETY: CSSProperties has no index signature for custom properties; the one key is a valid CSS variable.
+                    style={{ "--i": i } as CSSProperties}
+                    className="slash-tenet flex items-center gap-3.5 border-t border-rule py-3.5 first:border-t-0"
                   >
                     <Mark size={16} />
                     <span className="font-display text-[16.5px] font-semibold tracking-tight sm:text-[17.5px]">
@@ -190,8 +206,24 @@ export default function Home() {
           >
             <div className="relative flex justify-center py-4">
               <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_40%,rgba(179,136,255,0.14),transparent_65%)]" />
-              <div className="grid h-[148px] w-[148px] place-items-center rounded-full border border-rule bg-surface/60">
-                <ShieldMark size={82} className="text-accent" />
+              <div className="relative grid h-[148px] w-[148px] place-items-center rounded-full border border-rule bg-surface/60">
+                <svg
+                  aria-hidden
+                  viewBox="0 0 100 100"
+                  className="slash-a6-ring pointer-events-none absolute -left-px -top-px size-[148px] -rotate-90 text-accent"
+                >
+                  <circle
+                    cx="50"
+                    cy="50"
+                    r="49"
+                    pathLength={100}
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.8"
+                    strokeLinecap="round"
+                  />
+                </svg>
+                <ShieldMark size={82} className="slash-a6-shield text-accent" />
               </div>
             </div>
             <h3 className="mt-6 font-display text-[18px] font-semibold tracking-tight">
@@ -202,7 +234,7 @@ export default function Home() {
               of your cap, a one-minute pause before you can open them. At 100%,
               they stay blocked until Sunday.
             </p>
-            <div className="mt-6 flex flex-wrap gap-2">
+            <div className="slash-a6-chips mt-6 flex flex-wrap gap-2">
               {["50% pause", "100% block", "Your picks only"].map((t) => (
                 <span
                   key={t}
@@ -272,18 +304,20 @@ export default function Home() {
       {/* ── 3 · Closing CTA ──────────────────────────────────────── */}
       <Section className="pb-20 pt-6 sm:pb-28">
         <Reveal className="relative overflow-hidden rounded-2xl border border-rule-strong bg-[image:var(--gradient-card)] px-6 py-16 text-center sm:px-10">
-          <div className="pointer-events-none absolute -top-32 left-1/2 h-80 w-[520px] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgba(122,79,255,0.30),transparent_65%)]" />
+          <div className="slash-close-glow pointer-events-none absolute -top-32 left-1/2 h-80 w-[520px] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgba(122,79,255,0.30),transparent_65%)]" />
           <div className="relative flex flex-col items-center">
-            <Mark size={44} />
+            <Mark size={44} className="slash-close-mark" />
             <h2 className="slash-head mt-6 text-[clamp(28px,4.8vw,46px)]">
               Set the cap. Slash does the rest.
             </h2>
             <p className="mt-4 text-[16px] text-ink-2 sm:text-[17px]">
               Get an email when Slash launches.
             </p>
-            <div className="mt-8 flex w-full justify-center">
+            {/* Its own Reveal, so the Join cut plays when the form arrives
+                rather than when the top of the card does. */}
+            <Reveal className="slash-cta mt-8 flex w-full justify-center">
               <WaitlistForm />
-            </div>
+            </Reveal>
             <p className="slash-mono mt-2 text-[11px] tracking-[0.12em] text-ink-3">
               IPHONE · IOS 17+ · $2.99/MO · LAUNCHING SOON
             </p>

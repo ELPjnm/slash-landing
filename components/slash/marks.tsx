@@ -92,6 +92,14 @@ export function ShieldMark({
         d="M40 12 L18 19.5 V40 C18 54 27.5 62.8 40 68.2 Z"
         fill="currentColor"
       />
+      {/* The right half stays clear, as in the symbol; only the home page's
+          shield step fills it, for its 100% block beat (globals.css). */}
+      <path
+        className="slash-shield-fill"
+        d="M40 12 L62 19.5 V40 C62 54 52.5 62.8 40 68.2 Z"
+        fill="currentColor"
+        opacity="0"
+      />
     </svg>
   );
 }
