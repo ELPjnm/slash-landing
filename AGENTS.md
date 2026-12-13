@@ -36,9 +36,9 @@ The "why it exists" mission now lives on `/about`, for someone who already wants
 The site's look is derived from the shipping iOS app, not authored independently.
 The only valid sources are the app's own Swift and real captures of it:
 
-- `/Users/jxschraut/firstmate/projects/slash/ios/spending-control-iOS-app/Shared/SlashTheme.swift` — the palette and type scale, verbatim. A **different clone, read-only, never modify it**.
-- `Features/Home/HomeView.swift:342-399` in that clone — the spending-meter ruleset that `Meter` in `components/slash/phone.tsx` reproduces.
-- `/Users/jxschraut/firstmate/data/slash-current-screens-x5/` — 22 simulator captures of the shipping app plus a written design report. Seven are committed, downscaled, at `public/app/*.jpg`; the trimmed page renders only `home-healthy` in the hero, and `Shot` in `components/slash/phone.tsx` still accepts all seven.
+- `/Users/jxschraut/Documents/Slash/slash/ios/spending-control-iOS-app/Shared/SlashTheme.swift` — the palette and type scale, verbatim. This is the iOS app of the `slash` project in Infinitary, in the captain's own copy: **read-only, never modify it**.
+- `Features/Home/HomeView.swift:342-399` in that same copy — the spending-meter ruleset that `Meter` in `components/slash/phone.tsx` reproduces.
+- Seven simulator captures of the shipping app are committed, downscaled, at `public/app/*.jpg`; the trimmed page renders only `home-healthy` in the hero, and `Shot` in `components/slash/phone.tsx` still accepts all seven.
 
 **`ios/design-reference/Design/**` is dead and must not be used.**
 Those React/HTML prototypes never shipped: they define a green/amber/coral traffic light (`--slash-green-300`, `--slash-orange-400`) and a `#0D0D0D` canvas, none of which exist in the app.
